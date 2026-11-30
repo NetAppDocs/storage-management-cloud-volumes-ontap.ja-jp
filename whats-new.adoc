@@ -20,6 +20,24 @@ NetApp ConsoleのCloud Volumes ONTAP管理の新機能について説明しま�
 
 
 
+[[30-november-2026]]
+== 2026年11月30日
+
+
+
+[[support-for-google-cloud-data-boundary]]
+=== Google Cloudデータ境界のサポート
+
+Assured Workloadsコントロールパッケージによって管理されるGoogle CloudプロジェクトにCloud Volumes ONTAPをデプロイできるようになりました。これにより、Cloud Volumes ONTAPワークロードは、組織が他のGoogle Cloudワークロードに適用しているのと同じデータ所在地およびアクセス制御の範囲内で動作します。
+
+Cloud Volumes ONTAPは現在、EUデータ境界制御パッケージをサポートしています。
+
+データ境界のサポートによって、新しいCloud Volumes ONTAPライセンスや機能の料金が発生することはありません。Cloud Volumes ONTAPライセンスおよびGoogle Cloudインフラストラクチャ料金は引き続き適用されます。Googleは、Assured Workloadsのライセンスおよびサポート条件を別途管理しています。
+
+詳細については、link:https://docs.netapp.com/us-en/storage-management-cloud-volumes-ontap/task-data-boundary-gcp.html["Google Cloudデータ境界を使用してCloud Volumes ONTAPを設定する"^]を参照してください。
+
+
+
 [[24-november-2026]]
 == 2026年11月24日
 

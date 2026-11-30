@@ -39,6 +39,9 @@ Cloud Volumes ONTAPは、単一ノード構成または Google Cloud の HA ペ�
 +
 link:task-set-up-licensing-google.html["ライセンスの設定方法を学ぶ"] 。
 
+
+
+[[APIs]]
 * Google Cloud APIは https://cloud.google.com/apis/docs/getting-started#enabling_apis["プロジェクトで有効化"^]:
 +
 ** クラウド デプロイメント マネージャー V2 API
@@ -49,6 +52,9 @@ link:task-set-up-licensing-google.html["ライセンスの設定方法を学ぶ"
 
 
 
+
+
+IMPORTANT: データ境界を使用してデータ所在地の要件を満たす場合、地域、API、構成、およびサービスアカウントに関する追加の要件があります。詳細については、link:task-data-boundary-gcp.html["Google Cloud Data Boundary を使用して Cloud Volumes ONTAP を設定する"]を参照してください。
 
 
 

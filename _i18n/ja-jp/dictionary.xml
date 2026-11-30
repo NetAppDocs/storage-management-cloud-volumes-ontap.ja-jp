@@ -3333,28 +3333,23 @@
   <block id="3e8b47785f552431be7d4d61362e07a5" category="paragraph">コンソールでは、Cloud Volumes ONTAPの書き込み速度設定を選択できます。書き込み速度を選択する前に、標準設定と高速設定の違い、および高速書き込み速度を使用する場合のリスクと推奨事項を理解しておく必要があります。<block ref="12222f10612c9f092ca31c9e99478649" category="inline-link-macro-rx"></block> 。</block>
   <block id="6041ebe08ed919c9bb3702d66b612be1" category="paragraph">ONTAPには、必要なストレージの総量を削減できるいくつかのストレージ効率機能が含まれています。コンソールでボリュームを作成するときに、これらの機能を有効にするプロファイルまたは無効にするプロファイルを選択できます。どのプロファイルを使用するかを決めるには、これらの機能について詳しく理解する必要があります。</block>
   <block id="5f0f6a263ce31d73e1f0d174cdeb2712" category="paragraph">NetAppストレージ効率機能には、次のような利点があります。</block>
-  <block id="a89897d61f59af926b4d06d06e8b2884" category="summary">Cloud Volumes ONTAPを導入する場合、ワークロード要件に一致する事前構成済みのシステムを選択することも、独自の構成を作成することもできます。独自の構成を選択する場合は、利用可能なオプションを理解する必要があります。</block>
   <block id="70cc6814c68e3ce95f7b70c2f1ea3e9d" category="paragraph">Google Cloud にCloud Volumes ONTAP をデプロイする場合、ワークロード要件に一致する事前構成済みのシステムを選択するか、独自の構成を作成することができます。独自の構成を選択する場合は、利用可能なオプションを理解する必要があります。</block>
   <block id="f1e89d709c35aed2650bbf12a55f1ba1" category="list-text"><block ref="f1e89d709c35aed2650bbf12a55f1ba1" category="inline-link-macro-rx"></block></block>
   <block id="18ff4ec9e6259918d45028a5d6040d91" category="section-title">サポートされているマシンタイプを選択してください</block>
   <block id="64efea6517490623e51052b533085d96" category="paragraph">Cloud Volumes ONTAP は、選択したライセンス タイプに応じて、いくつかのマシン タイプをサポートします。</block>
-  <block id="d1d964d1db8731b3b8174fa845b85de0" category="paragraph">Cloud Volumes ONTAPシステムのサイズを設定すると、パフォーマンスと容量の要件を満たすことができます。マシン タイプ、ディスク タイプ、ディスク サイズを選択するときは、いくつかの重要なポイントに注意する必要があります。</block>
   <block id="3ea4bf9da7622edeeae1bf80e9c5cded" category="list-text">機械の種類</block>
   <block id="33163c406a5fa4e618c360f9d6a2cf33" category="paragraph">詳細については、以下を参照してください。</block>
   <block id="81aeb0f42709dc6b02c7b6a3dc77c5fc" category="list-text">Cloud Volumes ONTAPのボリュームを作成するときは、 Cloud Volumes ONTAP がディスクに使用する基盤となるクラウド ストレージを選択する必要があります。ディスク タイプは次のいずれかになります。</block>
   <block id="c9f5fb49e1accd9e04bbc9f8698a138d" category="list-text">_ゾーン SSD 永続ディスク_: SSD 永続ディスクは、高レートのランダム IOPS を必要とするワークロードに最適です。</block>
   <block id="04cc1a164487ea3f644d6e322c5bb9ad" category="list-text">_ゾーンバランス永続ディスク_: これらの SSD は、GB あたりの IOPS を低くすることで、パフォーマンスとコストのバランスをとります。</block>
-  <block id="8547d86d311be29912c3a5776b5c6d37" category="list-text">_ゾーン標準永続ディスク_: 標準永続ディスクは経済的で、順次読み取り/書き込み操作を処理できます。</block>
   <block id="95613450e4eb651fdb31145ab9ad324d" category="inline-link">Google Cloud ドキュメント: ゾーン永続ディスク（標準および SSD）</block>
   <block id="c091d52d01449012f33f4f993b41417d" category="paragraph">詳細については、<block ref="61c2f059d82ddc0e246df7b9944d49f4" category="inline-link-rx"></block> 。</block>
-  <block id="11d38a7256d0d4fd2244af8df450a246" category="list-text">Cloud Volumes ONTAPシステムをデプロイするときは、初期ディスク サイズを選択する必要があります。その後は、NetApp Consoleでシステムの容量を管理できるようになりますが、アグリゲートを自分で構築する場合は、次の点に注意してください。</block>
   <block id="e09827c232da4088f2ed4f8d307efa73" category="list-text">パフォーマンスを考慮しながら、必要なスペースを決定します。</block>
   <block id="3971baa53a59408437ace32571214622" category="list-text">永続ディスクのパフォーマンスは、ディスク サイズとシステムで使用可能な vCPU の数に応じて自動的に調整されます。</block>
   <block id="e7da4e1e24ab1e3a4e2e84b0ea38db62" category="list-text"><block ref="e7da4e1e24ab1e3a4e2e84b0ea38db62" category="inline-link-rx"></block></block>
   <block id="23c833d7eb89f871c96ceecdb7bc4770" category="inline-link">Google Cloud ドキュメント: 永続ディスクとローカル SSD のパフォーマンスの最適化</block>
   <block id="d29db19a7031b577f72b1a54c1c332f9" category="list-text"><block ref="d29db19a7031b577f72b1a54c1c332f9" category="inline-link-rx"></block></block>
   <block id="355d42a7e00bcba864628f034b15cddb" category="inline-link-macro">Google Cloud のCloud Volumes ONTAPシステムデータのデフォルト ディスクを表示する</block>
-  <block id="a4f07a5384bf6c0ff50811b7cfdaf1a5" category="paragraph">Google Cloud Compute Engine はリソース使用量に割り当て制限を適用するため、 Cloud Volumes ONTAP をデプロイする前に制限に達していないことを確認する必要があります。</block>
   <block id="0708e6ef30240c1f7018e5cefe7026d8" category="paragraph">*単一ノードシステムのネットワーク情報*</block>
   <block id="b3ff996fe5c77610359114835baf9b38" category="cell">ゾーン</block>
   <block id="db2c433819a1360bb1c3610a9817cabc" category="cell">VPCネットワーク</block>
@@ -3368,7 +3363,6 @@
   <block id="16d02e57fc208d2c24b3f5cd7527e48d" category="cell">VPC-2とサブネット</block>
   <block id="f842fc334f5bc052d81236c37c753259" category="cell">VPC-3とサブネット</block>
   <block id="2d4d84f16138a9fb32b47976a72ec863" category="paragraph">*単一ゾーン内のHAペアのネットワーク情報*</block>
-  <block id="7669beb3752fde839271f735bd3fd173" category="paragraph">コンソールを使用すると、Google Cloud の高可用性（HA）ペアを除き、 Cloud Volumes ONTAPの書き込み速度設定を選択できます。書き込み速度を選択する前に、標準設定と高速設定の違い、および高速書き込み速度を使用する場合のリスクと推奨事項を理解しておく必要があります。<block ref="12222f10612c9f092ca31c9e99478649" category="inline-link-macro-rx"></block> 。</block>
   <block id="72d7d9fbd92253175591abfdb19dc6a1" category="summary">AWS にCloud Volumes ONTAP を導入する場合、ワークロード要件に一致する事前構成済みのシステムを選択することも、独自の構成を作成することもできます。独自の構成を選択する場合は、利用可能なオプションを理解する必要があります。</block>
   <block id="b2908e7df27905e20924b93b3ff0b803" category="list-text"><block ref="b2908e7df27905e20924b93b3ff0b803" category="inline-link-macro-rx"></block></block>
   <block id="77ccb62da3cbac8ecfb3dcda7b4635b9" category="inline-link">AWSドキュメント: リージョンを有効にする方法を学ぶ</block>
@@ -8095,9 +8089,7 @@
   <block id="99cce062974117a24e6e5bcfc4f1692c" category="list-text">Ubuntu 26.04 LTS Minimal （ubuntu-2604-resolute-amd64）</block>
   <block id="4318c964caa16790a31778fd2da5e0c0" category="list-text">ダウンロードしたファイルを展開します：<block ref="555b90a4c7bdb6bc696ca4ddf5851d9d" prefix=" " category="inline-code"></block></block>
   <block id="d60ee8fac4079eb02d49ccc8570fc702" category="inline-link-macro">サポートされているマシンタイプ</block>
-  <block id="f26d5064ec18d8e9da84fafc14be3b79" category="list-text"><block ref="d02d1012f2c7f92c58fe94fc7a292e80" category="inline-link-macro-rx"></block>をご覧になり、サポートされている各マシンタイプに関するGoogleの詳細情報を確認してください。ワークロードの要件を、マシンタイプのvCPU数とメモリに照らし合わせてください。各CPUコアによってネットワークパフォーマンスが向上することに注意してください。</block>
   <block id="980c8d10db9dd7afd1be2c2d714209b7" category="inline-link">Googleドキュメント：マシンファミリーのリソースと比較ガイド</block>
-  <block id="8593c47ecdfcf05e8314769a560926d4" category="paragraph">詳細については<block ref="4bd1c6385a41aa2d1c999a581cc60291" category="inline-link-rx"></block>を参照してください</block>
   <block id="3f4b66209ddd98ebf65e20ac1181e10e" category="summary">Quick createを使用して、Google CloudにCloud Volumes ONTAPをシングルノードシステムまたはHAペアとして展開します。</block>
   <block id="748c6018a91f0b297eabca93441b2135" category="paragraph">AWSでCloud Volumes ONTAPとどのライセンスオプションを使用するかを決定したら、新しいシステムを作成する際にそのオプションを選択できるように、いくつかの設定手順を完了してください。</block>
   <block id="37a87acf3f8a30eae834a071d9ed696f" category="paragraph">お客様がNetAppから購入したライセンスが常に最初に課金されますが、ライセンス容量を超過した場合、またはライセンス期間が満了した場合は、時間単位のマーケットプレイス料金が課金されます。</block>
@@ -8423,4 +8415,53 @@
   <block id="357be4e47fe6e7132dca092006062510" category="paragraph"><block ref="357be4e47fe6e7132dca092006062510" category="inline-image-macro-rx" type="image"></block></block>
   <block id="848755f433bd66788db4d5c6e554252d" category="paragraph">これはシステムによって生成されたIDで、お客様のメールアドレスにマッピングされます。*NSS管理*ページの<block ref="6a3f89871d33c6cbc194f4f6a8275a65" category="inline-image-macro-rx" type="image"></block>メニューからメールアドレスを表示できます。</block>
   <block id="5c680c883d2069f8039766ada41f7c1f" category="list-text">ログイン資格情報トークンを更新する必要がある場合は、<block ref="6a3f89871d33c6cbc194f4f6a8275a65" category="inline-image-macro-rx" type="image"></block> メニューに*資格情報の更新*オプションもあります。</block>
+  <block id="76e7114bbd4bbbfa4dcbb7eb3c070297" category="doc">Google Cloudデータ境界のサポート</block>
+  <block id="a3306500236d8c4b87be6f2ae7785cf8" category="paragraph">Assured Workloadsコントロールパッケージによって管理されるGoogle CloudプロジェクトにCloud Volumes ONTAPをデプロイできるようになりました。これにより、Cloud Volumes ONTAPワークロードは、組織が他のGoogle Cloudワークロードに適用しているのと同じデータ所在地およびアクセス制御の範囲内で動作します。</block>
+  <block id="34c4b27807bf06ad195899472dcd9dea" category="paragraph">Cloud Volumes ONTAPは現在、EUデータ境界制御パッケージをサポートしています。</block>
+  <block id="3cceaca2968cc6e89cf5ca127089fa5c" category="paragraph">データ境界のサポートによって、新しいCloud Volumes ONTAPライセンスや機能の料金が発生することはありません。Cloud Volumes ONTAPライセンスおよびGoogle Cloudインフラストラクチャ料金は引き続き適用されます。Googleは、Assured Workloadsのライセンスおよびサポート条件を別途管理しています。</block>
+  <block id="1de74b7685e7aad23258e625cc681a0d" category="inline-link-macro">Google Cloudデータ境界を使用してCloud Volumes ONTAPを設定する</block>
+  <block id="b6b2402d997efaac3060807bba3af979" category="paragraph">詳細については、<block ref="1f2f33fb24c0e296fb8e52684f3b238e" category="inline-link-macro-rx"></block>を参照してください。</block>
+  <block id="4d7a38c57efc76f750ecf6d89b087118" category="inline-link-macro">Google Cloudデータ境界を使用してCloud Volumes ONTAPを設定する</block>
+  <block id="fdb54321fdef1bcc034d44eee0cafa4f" category="admonition">データ境界を使用してデータ所在地の要件を満たす場合、追加の地域制限が適用されます。詳細については、<block ref="68160854bd1c80ae69aa08a9be2ec64e" category="inline-link-macro-rx"></block>を参照してください。</block>
+  <block id="63ad033240f9ba811df12a939b016a22" category="summary">データレジデンシーとアクセスガードレールの要件を満たすには、Assured Workloads制御パッケージによって管理されるGoogle CloudプロジェクトにCloud Volumes ONTAPを展開します。</block>
+  <block id="efcb50bb3772f3917bcceb1160a50b5e" category="paragraph">組織にデータ所在地とアクセスガードレールを規定する規制要件がある場合は、Assured Workloads制御パッケージによって管理されるGoogle CloudプロジェクトにCloud Volumes ONTAPをデプロイできます。Assured Workloads制御パッケージを使用すると、データはプロジェクト内および選択したリージョン内に保持されます（リージョン間レプリケーションを設定しない限り）。Cloud Volumes ONTAPは、Assured Workloads組織のポリシーが適用されるリージョンにのみ、ノード、ディスク、および階層化バケットをデプロイします。</block>
+  <block id="438eaf65e9a2e821d96a327ee9ac1caa" category="paragraph">Google Cloudデータ境界のサポートによって、Cloud Volumes ONTAPのライセンス料金や機能料金が追加されることはありません。Cloud Volumes ONTAPのライセンス料金およびGoogle Cloudインフラストラクチャ料金は引き続き適用されます。Googleは、Assured Workloadsのライセンスおよびサポート条件を別途管理しています。Google Cloud KMSの顧客管理キー、またはKMIPを介した外部キーマネージャーを使用する場合、暗号化キーの管理はお客様自身が行います。</block>
+  <block id="cb04c05d922798f7fc7ffac354262d50" category="section-title">サポートされている制御パッケージ</block>
+  <block id="80e76c36ad0b2ba1241a4cb9161a8802" category="inline-link-macro">EUデータ境界管理パッケージ</block>
+  <block id="ba6751086957e48cfa36760678764756" category="paragraph">現在、Cloud Volumes ONTAPは<block ref="66f031d586448aae22c705734a564428" category="inline-link-macro-rx"></block>をサポートしています。導入環境がEU境界管理パッケージの地域と一致していることを確認してください。</block>
+  <block id="d08ccf52b4cdd08e41cfb99ec42e0b29" category="section-title">権限</block>
+  <block id="9ca62ff177dc3fed77268c23def89f8f" category="list-text">Deployment Manager APIを無効にします。</block>
+  <block id="f7a54ae1c15cb2ad5e97a40db91f9f57" category="inline-link-macro">サービスアカウント</block>
+  <block id="7f3189cf4584c08ed8ec38aae584307a" category="list-text"><block ref="5098497bace6478d48ceed56aaef2bbe" category="inline-link-macro-rx"></block> で Deployment Manager IAM 権限をすべて削除します。</block>
+  <block id="d3846482b7a5f3467b05518965422219" category="inline-link-macro">Google Cloud の権限</block>
+  <block id="b802a24e8f896b774e161621d93e206f" category="admonition">必要なサービスアカウントの権限を確認するには、<block ref="4f6e5ae613a1ebcc913b95582f6cd2aa" category="inline-link-macro-rx"></block>を参照してください。</block>
+  <block id="ff31982aef870d546d52f49bb30ef34b" category="section-title">導入の要件</block>
+  <block id="2cf443326183269cf34d1fbfa8f27aae" category="paragraph">お客様管理の暗号化キーを使用している場合は、データ境界のサポート対象リージョンでCloud KMSリングをプロビジョニングし、Cloud Volumes ONTAPサービスアカウントにアクセス権を付与します。詳細については、<block ref="f5927c8626ee64605d022f2af38f0ef8" category="inline-link-macro-rx"></block>を参照してください。</block>
+  <block id="431a986a6fc9ef4774346ecf26fddcdb" category="section-title">Assured Workloadsフォルダーを構成する</block>
+  <block id="5caef427a1a8b03e9975a52855fde10d" category="inline-link-macro">新しい Assured Workloads フォルダーを作成します</block>
+  <block id="cbbf73bee810ba5424d3d5700441a3c9" category="paragraph">Google Cloud向けのCloud Volumes ONTAP環境でデータ境界を設定するには、Assured Workloadsフォルダを作成します。制御パッケージで許可されているリージョンで、そのフォルダ内のプロジェクトにCloud Volumes ONTAPをデプロイします。詳細については、<block ref="5073fd5e45b011eaed5fd57e9022e962" category="inline-link-macro-rx"></block>を参照してください。</block>
+  <block id="4b057699d1a7c2d1e82719f1282a2ef5" category="paragraph">Google Cloud は、そのフォルダー内のプロジェクトに対して、許可されたリージョンやサービスなどのパッケージの制御を適用します。ネットワーク、暗号化キー、およびアクセス構成は、境界内および許可されたリージョン内に留まる必要があります。</block>
+  <block id="a2a2162c2b442602900e488fc6ecbedc" category="inline-link-macro">Google Cloud のデータ境界</block>
+  <block id="d9032812b5c59a15aac2dad771e946b1" category="list-text"><block ref="d9032812b5c59a15aac2dad771e946b1" category="inline-link-macro-rx"></block></block>
+  <block id="5073fd5e45b011eaed5fd57e9022e962" category="list-text"><block ref="5073fd5e45b011eaed5fd57e9022e962" category="inline-link-macro-rx"></block></block>
+  <block id="5b77fb1a990fdf84a9316de6ea1967b8" category="list-text"><block ref="5b77fb1a990fdf84a9316de6ea1967b8" category="inline-link-macro-rx"></block></block>
+  <block id="06a62ff106957757a2928a7c710d7365" category="list-text"><block ref="06a62ff106957757a2928a7c710d7365" category="inline-link-macro-rx"></block></block>
+  <block id="3d02e585e29b663a54751b145e488e87" category="inline-link-macro">Google Cloud のサービス アカウントへのアクセスを管理する</block>
+  <block id="811b5410f04cb63acf19802dbc7556ea" category="list-text"><block ref="811b5410f04cb63acf19802dbc7556ea" category="inline-link-macro-rx"></block></block>
+  <block id="4f6e5ae613a1ebcc913b95582f6cd2aa" category="list-text"><block ref="4f6e5ae613a1ebcc913b95582f6cd2aa" category="inline-link-macro-rx"></block></block>
+  <block id="f04f33e0657f5318de89aa8c64012174" category="inline-link-macro">Google Cloud Data Boundary を使用して Cloud Volumes ONTAP を設定する</block>
+  <block id="78d804c28f4ada995c91d0b662405aa2" category="admonition">データ境界を使用してデータ所在地の要件を満たす場合、地域、API、構成、およびサービスアカウントに関する追加の要件があります。詳細については、<block ref="9a299611a192b9540ce49437967a290f" category="inline-link-macro-rx"></block>を参照してください。</block>
+  <block id="056b618eeb43cf858fe63216e52b5ee9" category="summary">ライセンス、リージョン、マシンタイプ、ディスクタイプとサイズ、書き込み速度、およびボリューム使用プロファイルを選択して、Google CloudでのCloud Volumes ONTAP構成を計画します。</block>
+  <block id="9a62c9d90ce45a022759433755690889" category="admonition">Google Cloud Data Boundaryを使用している場合は、追加の地域制限が適用されます。詳細については、<block ref="68160854bd1c80ae69aa08a9be2ec64e" category="inline-link-macro-rx"></block>を参照してください。</block>
+  <block id="99d92d5a83c21691f0b21aaa73b94f52" category="paragraph">Cloud Volumes ONTAPシステムのRAW容量の上限は、ライセンスに紐づいています。その他の制限は、アグリゲートとボリュームのサイズに影響します。構成を計画する際には、これらの制限事項を考慮してください。</block>
+  <block id="dfbedb291dc8c786f9517b86a0f2a375" category="paragraph">Cloud Volumes ONTAPシステムのサイジングは、パフォーマンスと容量の要件を満たすのに役立ちます。マシンタイプ、ディスクタイプ、ディスクサイズを選択する際には、以下の重要な点に留意してください：</block>
+  <block id="162b9d2cee0e1fe99a432f8520c5e919" category="list-text"><block ref="d02d1012f2c7f92c58fe94fc7a292e80" category="inline-link-macro-rx"></block> を参照し、サポートされている各マシンタイプに関するGoogleの詳細情報を確認してください。ワークロードの要件を、マシンタイプのvCPU数とメモリに一致させてください。各CPUコアによってネットワークパフォーマンスが向上することに注意してください。</block>
+  <block id="6b00c165d88d037066a30098a27eedb6" category="paragraph">詳細については、<block ref="4bd1c6385a41aa2d1c999a581cc60291" category="inline-link-rx"></block>を参照してください。</block>
+  <block id="b9988fd2756004d38e0f1aec27508c54" category="list-text">_ゾーン標準永続ディスク_：標準永続ディスクは経済的であり、シーケンシャルな読み取り / 書き込み操作を処理できます。</block>
+  <block id="25b3b52be1feea57808ede9d6dfe518b" category="list-text">Cloud Volumes ONTAPシステムをデプロイする際、初期ディスクサイズを選択する必要があります。その後、システムの容量管理をNetApp Consoleに任せることができますが、アグリゲートを自分で構築する場合は、以下の点に注意してください：</block>
+  <block id="354ac5e155e7cd43f454997fea669114" category="paragraph">ユーザーデータのストレージに加えて、ConsoleはCloud Volumes ONTAPのシステムデータ（ブートデータ、ルートデータ、コア データ、NVRAM）用のクラウドストレージも購入します。計画に役立てるため、Cloud Volumes ONTAPを展開する前にこれらの詳細を確認してください。</block>
+  <block id="411699cb353c2b3690082b66eb19a30b" category="paragraph">Google Cloud Compute Engine はリソース使用量にクォータを適用しているため、Cloud Volumes ONTAP をデプロイする前に制限に達していないことを確認してください。</block>
+  <block id="c047282af1fbc7c465d648951aecb7e4" category="paragraph">Consoleを使用すると、Google Cloudの高可用性（HA）ペアを除き、Cloud Volumes ONTAPの書き込み速度設定を選択できます。書き込み速度を選択する前に、通常設定と高速設定の違い、および高速書き込み速度におけるリスクと推奨事項を理解してください。<block ref="12222f10612c9f092ca31c9e99478649" category="inline-link-macro-rx"></block>。</block>
+  <block id="90ceac0af0bf2412e854b9a7e499c868" category="section-title">2026年11月30日</block>
+  <block id="58ac139fcc18efc520c868ff99b7f3c2" category="sidebar">Cloud Volumes ONTAP および Google Cloud データ境界</block>
 </blocks>

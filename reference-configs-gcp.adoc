@@ -479,7 +479,14 @@ C3シリーズVMのローカルSSD（LSSD）バリアントは、Cloud Volumes O
 
 Google Cloud のリージョンサポートについては、 https://www.netapp.com/cloud-volumes-ontap/supported-regions/["Cloud Volumes のグローバルリージョン"^]を参照してください。
 
-.関連リンク
+
+NOTE: データ境界を使用してデータ所在地の要件を満たす場合、追加の地域制限が適用されます。詳細については、link:task-data-boundary-gcp.html["Google Cloudデータ境界を使用してCloud Volumes ONTAPを設定する"]を参照してください。
+
+
+
+[[more-information]]
+== 詳細情報
+
 * https://cloud.google.com/compute/docs/disks/["Google Cloud ドキュメント: ストレージ オプション"^]
 * https://cloud.google.com/compute/docs/general-purpose-machines#n1_machines["Google Cloud ドキュメント：N1 シリーズ汎用マシンタイプ"^]
 * https://cloud.google.com/compute/docs/general-purpose-machines#n2_series["Google Cloud ドキュメント：N2 シリーズ汎用マシンタイプ"^]

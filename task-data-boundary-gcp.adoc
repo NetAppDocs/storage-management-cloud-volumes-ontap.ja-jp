@@ -1,0 +1,64 @@
+---
+sidebar: sidebar 
+permalink: task-data-boundary-gcp.html 
+keywords: regulatory requirements, assured workloads, data boundary, eu data boundary, data residency requirements, deployment manager permissions, data sovereignty 
+summary: データレジデンシーとアクセスガードレールの要件を満たすには、Assured Workloads制御パッケージによって管理されるGoogle CloudプロジェクトにCloud Volumes ONTAPを展開します。 
+---
+= Google Cloudデータ境界を使用してCloud Volumes ONTAPを設定する
+:hardbreaks:
+:allow-uri-read: 
+:nofooter: 
+:icons: font
+:linkattrs: 
+:imagesdir: ./media/
+
+
+[role="lead"]
+組織にデータ所在地とアクセスガードレールを規定する規制要件がある場合は、Assured Workloads制御パッケージによって管理されるGoogle CloudプロジェクトにCloud Volumes ONTAPをデプロイできます。Assured Workloads制御パッケージを使用すると、データはプロジェクト内および選択したリージョン内に保持されます（リージョン間レプリケーションを設定しない限り）。Cloud Volumes ONTAPは、Assured Workloads組織のポリシーが適用されるリージョンにのみ、ノード、ディスク、および階層化バケットをデプロイします。
+
+Google Cloudデータ境界のサポートによって、Cloud Volumes ONTAPのライセンス料金や機能料金が追加されることはありません。Cloud Volumes ONTAPのライセンス料金およびGoogle Cloudインフラストラクチャ料金は引き続き適用されます。Googleは、Assured Workloadsのライセンスおよびサポート条件を別途管理しています。Google Cloud KMSの顧客管理キー、またはKMIPを介した外部キーマネージャーを使用する場合、暗号化キーの管理はお客様自身が行います。
+
+
+
+[[supported-control-packages]]
+== サポートされている制御パッケージ
+
+現在、Cloud Volumes ONTAPはlink:https://docs.cloud.google.com/assured-workloads/docs/data-boundaries/eu-data-boundary["EUデータ境界管理パッケージ"^]をサポートしています。導入環境がEU境界管理パッケージの地域と一致していることを確認してください。
+
+
+
+[[permissions]]
+== 権限
+
+* Deployment Manager APIを無効にします。
+* link:https://docs.cloud.google.com/iam/docs/manage-access-service-accounts["サービスアカウント"^] で Deployment Manager IAM 権限をすべて削除します。
++
+
+TIP: 必要なサービスアカウントの権限を確認するには、link:https://docs.netapp.com/us-en/console-setup-admin/reference-permissions-gcp.html["Google Cloud の権限"^]を参照してください。
+
+
+
+
+
+[[deployment-requirements]]
+== 導入の要件
+
+お客様管理の暗号化キーを使用している場合は、データ境界のサポート対象リージョンでCloud KMSリングをプロビジョニングし、Cloud Volumes ONTAPサービスアカウントにアクセス権を付与します。詳細については、link:task-setting-up-gcp-encryption.html["Cloud Volumes ONTAPで顧客管理の暗号化キーを使用する"]を参照してください。
+
+
+
+[[configure-the-assured-workloads-folder]]
+== Assured Workloadsフォルダーを構成する
+
+Google Cloud向けのCloud Volumes ONTAP環境でデータ境界を設定するには、Assured Workloadsフォルダを作成します。制御パッケージで許可されているリージョンで、そのフォルダ内のプロジェクトにCloud Volumes ONTAPをデプロイします。詳細については、link:https://docs.cloud.google.com/assured-workloads/docs/create-folder["新しい Assured Workloads フォルダーを作成します"^]を参照してください。
+
+Google Cloud は、そのフォルダー内のプロジェクトに対して、許可されたリージョンやサービスなどのパッケージの制御を適用します。ネットワーク、暗号化キー、およびアクセス構成は、境界内および許可されたリージョン内に留まる必要があります。
+
+.関連情報
+* link:https://docs.cloud.google.com/assured-workloads/docs/data-boundaries["Google Cloud のデータ境界"]
+* link:https://docs.cloud.google.com/assured-workloads/docs/create-folder["新しい Assured Workloads フォルダーを作成します"^]
+* link:task-planning-your-config-gcp.html["Google Cloud でCloud Volumes ONTAP構成を計画する"]
+* link:task-deploying-gcp.html["Google Cloud でCloud Volumes ONTAPを起動する"]
+* link:https://docs.cloud.google.com/iam/docs/manage-access-service-accounts["Google Cloud のサービス アカウントへのアクセスを管理する"^]
+* link:https://docs.netapp.com/us-en/console-setup-admin/reference-permissions-gcp.html["Google Cloud の権限"^]
+
