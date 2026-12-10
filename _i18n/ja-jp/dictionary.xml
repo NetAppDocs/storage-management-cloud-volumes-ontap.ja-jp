@@ -3483,12 +3483,7 @@
   <block id="7b2ff2cd0d40ee5016ce479175c970a7" category="doc">Azure でCloud Volumes ONTAPの VMOrchestratorZonalMultiFD を有効にする</block>
   <block id="e290db697594a259148850f7bb013a47" category="paragraph">この機能を有効にしないと、ゾーン展開は行われず、以前の LRS 非ゾーン展開が有効になります。</block>
   <block id="ca010532511b0575d0c11648404720a6" category="inline-link-macro">Azureのハイアベイラビリティ ペア</block>
-  <block id="c3f8ce3d677b4ec2cfbd8d1b970709ef" category="paragraph">「所有者」権限を持つユーザーとして次の手順を実行します。</block>
   <block id="a93bb179c745fe75f85dde0b95c1960a" category="inline-link">Microsoft Azure ドキュメント: Azure Cloud Shell の使用を開始する</block>
-  <block id="e7286c4e307a97c776eff6ab4e8ba851" category="list-text">Azure ポータルから Azure Cloud Shell にアクセスします。詳細については、<block ref="79e899e2f648988ddbca1e7b38e41ae7" category="inline-link-rx"></block> 。</block>
-  <block id="472f594d23164a9beaca05e0d7ade09f" category="list-text">登録する<block ref="fdfb47698b60e554acc8cff3a6065992" prefix=" " category="inline-code"></block>次のコマンドを実行して機能を有効にします。</block>
-  <block id="b395cf272b3b8a80dc6a30efd26b7d4b" category="paragraph">az account set -s _&lt;Azure サブスクリプション名または ID&gt;_ az feature register --name VMOrchestratorZonalMultiFD --namespace Microsoft.Compute</block>
-  <block id="c714fed49c96ca7466055ddd7dd981ba" category="paragraph">az feature show -n VMOrchestratorZonalMultiFD --namespace Microsoft.Compute { "id": "/subscriptions/_&lt;ID&gt;_/providers/Microsoft.Features/providers/Microsoft.Compute/features/VMOrchestratorZonalMultiFD", "name": "Microsoft.Compute/VMOrchestratorZonalMultiFD", "properties": { "state": "登録済み" }, "type": "Microsoft.Features/providers/features" }</block>
   <block id="303aacd2fb75405c16e06a32d73c9c79" category="summary">Azure のCloud Volumes ONTAP を使用すると、別のネットワークを使用してSnapMirrorレプリケーション トラフィックを分離し、データのセキュリティとパフォーマンスを強化できます。</block>
   <block id="21621fa11949957e26b3e8faa6ac858e" category="doc">Azure でSnapMirrorトラフィックを分離する</block>
   <block id="0f8fc7abeaf93224876aeb20cc640a67" category="paragraph">Azure のCloud Volumes ONTAPを使用すると、 SnapMirrorレプリケーション トラフィックをデータおよび管理トラフィックから分離できます。  SnapMirrorレプリケーション トラフィックをデータ トラフィックから分離するには、新しいネットワーク インターフェイス カード (NIC)、関連付けられたクラスタ間 LIF、およびルーティング不可能なサブネットを追加します。</block>
@@ -7987,9 +7982,7 @@
   <block id="94347c199a7a4ebd4fba7154ec8933bf" category="summary">Quick createを使用して、AWSにCloud Volumes ONTAPをシングルノードシステムまたはHAペアとして展開します。</block>
   <block id="a57a1b96ea094530212fd77b725f1189" category="summary">クイック作成オプションを使用して、単一のページからAzureにCloud Volumes ONTAPシングルノードシステムまたはHAペアを展開します。</block>
   <block id="3121b8a3c6538f7909d9100244df588f" category="summary">AzureでVMOrchestratorZonalMultiFD機能を有効にして、単一の可用性ゾーンの別々の障害ドメインにCloud Volumes ONTAP HAノードをデプロイします。</block>
-  <block id="7e4a7086b79bf35263b89ada99c0faa3" category="paragraph">Azureのローカル冗長ストレージ（LRS）の単一可用性ゾーン（AZ）にCloud Volumes ONTAP VMインスタンスを展開するには、サブスクリプションでMicrosoft<block ref="fdfb47698b60e554acc8cff3a6065992" prefix=" " category="inline-code"></block>機能をアクティブ化します。高可用性（HA）モードでは、この機能により、同じ可用性ゾーン内の別々の障害ドメインにノードを配置できます。</block>
   <block id="a9babbf2ebf83eaedf5a41c97fd93d99" category="paragraph">単一のアベイラビリティゾーンでのVMのデプロイについては、<block ref="c9a9063659db2ec9460653bbe2cdb792" category="inline-link-macro-rx"></block>を参照してください。</block>
-  <block id="40f974be377190725820b48a37ccbc55" category="list-text">このコマンドを実行して登録状況を確認します。次のような出力が返されます：</block>
   <block id="ad74aaf2d1fc32813ef2c19a07f35b85" category="summary">AWSにシステムをデプロイする前に、Cloud Volumes ONTAP向けの容量ベースのライセンス、AWS Marketplaceサブスクリプション、フリーミアム、またはKeystoneサブスクリプションを設定します。</block>
   <block id="f2fb4af3acd9f85ca6f263859287b792" category="section-title">スタンドアロンのAWSリストの優先課金を設定します</block>
   <block id="a862ea4586a130b01ea03dcee93d0105" category="paragraph">コンソールは自動的にNetAppのライセンスサービスにクエリを実行し、お客様のNetApp Support Siteアカウントに関連付けられているライセンスの詳細を取得します。エラーがなければ、コンソールは自動的にライセンスを追加します。</block>
@@ -8105,7 +8098,6 @@
   <block id="65408a2bebb31eae171bff9208d07aca" category="example-title">プライベートモードまたは保護されたデプロイメントに追加の権限を含める</block>
   <block id="a7bf57a4a04ee22e2853a7bad9f65410" category="paragraph">ツールをプライベートモードまたは保護された環境で実行している場合は、YAMLファイルに<block ref="b366c1901726ed94faabaca293b342ab" prefix=" " category="inline-code"></block>権限も追加してください。</block>
   <block id="28621d675922a13fd49ccbf9f15f647b" category="example-title">プロジェクト間展開のための追加権限を含める（1つのプロジェクトにConsoleエージェント、別のプロジェクトにCloud Volumes ONTAP）</block>
-  <block id="6169a66c038862b521ea775f72b95112" category="paragraph">クロスプロジェクト展開では、Consoleエージェントのプロジェクト用に前のYAMLファイルを作成します。Cloud Volumes ONTAPリソースが存在するプロジェクト用に、次の権限を持つ2番目のYAMLファイルを作成する必要があります：</block>
   <block id="6b64344e5eefde7b133cb1318bbf415d" category="list-text">Consoleエージェントのプロジェクトで、YAMLファイルに定義された権限を持つカスタムロールをGoogle Cloudで作成します。クロスプロジェクト設定では、Cloud Volumes ONTAPリソースが存在するプロジェクトでもこのロールを作成します。<block ref="6da58a565048c2e2729af1e6e86faa69" prefix=" " category="inline-code"></block>詳細については、<block ref="501c40914d64ab1d645ef6b122f85e83" category="inline-link-rx"></block>を参照してください。</block>
   <block id="88c21f467e22948cc713ce80cd8cc997" category="list-text">NSS クレデンシャルを使用して<block ref="c78dfaf598bee0c97cb055febf7cde9c" category="inline-link-rx"></block>から変換ツールをダウンロードします：<block ref="351cb02cba717c786694e4b04b17a03c" prefix=" " category="inline-code"></block></block>
   <block id="2707cef496585db395af17d9667509bd" category="example-title">ツールをクロスプロジェクト展開で実行する（1つのプロジェクトにConsoleエージェント、別のプロジェクトにCloud Volumes ONTAP）</block>
@@ -8475,4 +8467,10 @@
   <block id="e5b886692c1530e384011352b5fa4aef" category="cell">HAペアでサポートされるデータディスクの最大数</block>
   <block id="80630f9a34e70648d20c159618dc76a2" category="section-title">AzureにおけるEdsv5シリーズVMのサポート</block>
   <block id="f6e9da0dfc2253e357c926b47bfff625" category="paragraph">Cloud Volumes ONTAPは、9.14.1リリース以降、以下のEdsv5シリーズVMをサポートするようになりました。</block>
+  <block id="95a1a736c287635edba830c24663cec5" category="paragraph">クロスプロジェクト展開では、Consoleエージェントのプロジェクト用に前のYAMLファイルを作成します。Cloud Volumes ONTAPリソースが存在するプロジェクト用に、次の権限を持つ2番目のYAMLファイルを作成する必要があります：</block>
+  <block id="496064b26ed88d218c2e197b60cdd1f3" category="paragraph">Azureのローカル冗長ストレージ（LRS）の単一可用性ゾーン（AZ）にCloud Volumes ONTAP VMインスタンスを展開するには、サブスクリプションの<block ref="fdfb47698b60e554acc8cff3a6065992" prefix=" " category="inline-code"></block>機能をアクティブ化します。高可用性（HA）モードでは、この機能により、同じ可用性ゾーン内の別々の障害ドメインにノードを配置できます。</block>
+  <block id="bf192443cb0b864fdba6aad4653b84d6" category="admonition">このタスクは、「所有者」権限を持つユーザーとして実行してください。</block>
+  <block id="0f350b91a8a0e06ab9ee457813be82d6" category="list-text">AzureポータルからAzure Cloud Shellにアクセスしてください。詳細な手順については、<block ref="79e899e2f648988ddbca1e7b38e41ae7" category="inline-link-rx"></block>を参照してください。</block>
+  <block id="d2cb21604fcfc61709b260cdc5dc5040" category="list-text">アカウントスコープを設定してから機能を登録し、<block ref="fdfb47698b60e554acc8cff3a6065992" prefix=" " category="inline-code"></block>機能に登録します：</block>
+  <block id="8470baea581aedfac8ad13eab54ae4ff" category="list-text">コマンド<block ref="64678ac842c8db5a8f68d7b221448bf7" prefix=" " category="inline-code"></block>を使用して登録状況を確認します。登録が成功した場合、出力は次のサンプルのようになります：</block>
 </blocks>
