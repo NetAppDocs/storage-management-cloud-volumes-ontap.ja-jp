@@ -40,13 +40,23 @@ Infrastructure Manager を使用する Cloud Volumes ONTAP システムは、デ
 * Google Cloud API（Google Cloud Quotas APIを含む）が有効になっていることを確認してください。 https://docs.netapp.com/us-en/console-setup-admin/task-install-agent-google-gcloud.html#step-5-enable-google-cloud-apis["Google Cloud API を有効にする"^]を参照してください。
 * NetApp Consoleエージェントのサービスアカウントに、必要なすべての権限があることを確認します。 https://docs.netapp.com/us-en/console-setup-admin/reference-permissions-gcp.html#service-account-permissions["コンソール エージェントの Google Cloud 権限"^]を参照してください。
 * ConsoleエージェントとCloud Volumes ONTAPが異なるプロジェクトにある場合は、ConsoleエージェントのサービスアカウントがCloud Volumes ONTAPプロジェクトで必要なすべての権限を持っていることを確認してください。Consoleエージェントのサービスアカウントに他のプロジェクトへのアクセス権限を付与する方法については、 https://docs.netapp.com/us-en/console-setup-admin/task-install-agent-google-console-gcloud.html#console-permissions-google["エージェントで使用するGoogle Cloudサービスアカウントを作成します"^]を参照してください。
-* 変換を開始する前に、Cloud Volumes ONTAPシステムのルートディスクとブートディスクのスナップショットを取得することをお勧めします。
+* Consoleエージェントサービスアカウントの権限が不足している状態で変換を開始すると、デプロイメントはそのまま残り、ツールは成功としてマークしません。
++
+Cloud Volumes ONTAP VM、ディスク、ロードバランサーは引き続き稼働しており、Deployment Managerのデプロイメントに変更はありません。サービスアカウントの権限を修正し、<<rollback,変換を元に戻す>>再度変換を実行してください。ツールが権限チェック中に停止した場合、Infrastructure Managerのデプロイメントを作成する前であれば、何も残りません。
+
+* ツールを実行するVMは、Cloud Volumes ONTAPプロジェクト内にある必要はありません。VMはConsoleエージェントプロジェクト内に作成できます。そのサービスアカウントには、Consoleエージェントプロジェクトで必要な権限が付与されている必要があります。クロスプロジェクト展開の場合、そのサービスアカウントにはCloud Volumes ONTAPプロジェクトでのクロスプロジェクト権限も必要です。
+* 1つの変換VMを使用して、複数のプロジェクトにあるCloud Volumes ONTAPシステムを変換できます。各システムで同じVMを使用し、ツールはシステムごとに1回実行してください。そのVM上のサービスアカウントは、変換するすべてのプロジェクトにおいて必要な権限を持っている必要があります。Consoleエージェントプロジェクトにないシステムの場合は、 `--console-agent-project-id``を渡します。後で変換をロールバックする場合は、この同じVMを使用してください。
+* 変換を開始する前に、Cloud Volumes ONTAPシステムのルートディスクとブートディスクのスナップショットを取得してください。
 +
 .プライベートモードまたはプロテクトモードの展開の場合、以下の追加要件を満たしていることを確認してください：
 [%collapsible]
 ====
 ** 最新バージョンのConsoleエージェントがインストールされていることを確認してください。NetApp Support Siteから製品インストーラをダウンロードし、エージェントがInfrastructure Manager APIを使用できるように、ホストにエージェントを手動でインストールします。
 ** ツールをプライベートモードで実行している場合は、他のAPIに加えてCloud Build APIも有効にしていることを確認してください。 https://docs.netapp.com/us-en/console-setup-admin/task-install-agent-google-gcloud.html#step-5-enable-google-cloud-apis["Google Cloud API を有効にする"^]を参照してください。
+** プライベートモードのデプロイメント、またはVPC Service Controls境界などの保護された環境の場合は、ツールを実行するサービスアカウントに `cloudbuild.workerpools.get`を追加します。これらのデプロイメントではプライベートワーカープールが使用され、その権限によってツールはプールを読み取ることができるようになります。
++
+また、Cloud Build API を有効にし、プライベートモードまたは保護された環境での Infrastructure Manager 構成で説明されているワーカープールとネットワークのセットアップを完了し、ツールを実行する際に `--worker-pool`を渡します。 `cloudbuild.googleapis.com`を含む、ここに記載されているドメインが境界を通過できるようにします。
+
 ** プライベートモードまたは保護された環境でのデプロイメントの場合、ネットワーク構成が完了し、ワーカープールが作成されていることを確認してください。link:reference-networking-gcp.html#infrastructure-manager-configuration-in-private-mode-or-protected-environments["プライベートモードまたは保護された環境でのインフラストラクチャマネージャの構成"] を参照してください。
 
 
@@ -176,7 +186,13 @@ includedPermissions:
 .プロジェクト間展開のための追加権限を含める（1つのプロジェクトにConsoleエージェント、別のプロジェクトにCloud Volumes ONTAP）
 [%collapsible]
 ====
-クロスプロジェクト展開では、Consoleエージェントのプロジェクト用に前のYAMLファイルを作成します。Cloud Volumes ONTAPリソースが存在するプロジェクト用に、次の権限を持つ2番目のYAMLファイルを作成する必要があります：
+クロスプロジェクト展開では、Consoleエージェントのプロジェクト用に前のYAMLファイルを作成します。
+
+Deployment Managerは、Cloud Volumes ONTAPがデプロイされているプロジェクトの資格情報を使用してデプロイメントを作成するため、デプロイメントは常にCloud Volumes ONTAPプロジェクト内に配置されます。
+
+Infrastructure Managerは、サービスアカウントの認証情報を使用してデプロイメントを作成します。そのサービスアカウントはConsoleエージェントのサービスアカウントであるため、Infrastructure ManagerのデプロイメントはConsoleエージェントプロジェクトに配置されます。Cloud Volumes ONTAPの仮想マシンとディスクは、Cloud Volumes ONTAPプロジェクトに保持されます。これら2つのプロジェクトが異なる場合は、 `--console-agent-project-id`を渡します。
+
+Cloud Volumes ONTAPリソースが存在するプロジェクト用に、次の権限を持つ2番目のYAMLファイルを作成する必要があります：
 
 [source, cli]
 ----
@@ -252,6 +268,13 @@ project=PROJECT_ID
 . ダウンロードしたファイルを展開します： `unzip <downloaded file name>`
 
 
+[NOTE]
+====
+プライベートモードのデプロイメント、またはVPC Service Controls境界などの保護された環境の場合は、ツールを実行するサービスアカウントに `cloudbuild.workerpools.get`を追加します。これらのデプロイメントではプライベートワーカープールが使用され、その権限によってツールはプールを読み取ることができます。
+
+また、Cloud Build API を有効にし、プライベートモードまたは保護された環境での Infrastructure Manager 構成で説明されているワーカープールとネットワークのセットアップを完了し、ツールを実行する際に `--worker-pool`を渡します。 `cloudbuild.googleapis.com`を含む、ここに記載されているドメインが境界を通過できるようにします。
+
+====
 [role="tabbed-block"]
 ====
 .Ubuntu
@@ -368,16 +391,26 @@ dmconvert \
 
 
 .終了後の操作
-このツールは、すべてのCloud Volumes ONTAPシステムとSVMの詳細のリストを表示します。処理が完了すると、変換されたすべてのシステムのステータスを確認できます。変換された各システムは、Google Cloud ConsoleのInfrastructure Managerの下に_<system-name-imdeploy>_形式で表示されます。この形式は、NetApp ConsoleがInfrastructure Manager APIを使用してそのCloud Volumes ONTAPシステムを管理するようになったことを示しています。
+変換が正常に完了すると、ツールは成功を報告し、すべてのCloud Volumes ONTAPシステムとSVMの詳細のリストを表示します。処理が完了すると、変換されたすべてのシステムのステータスを確認できます。変換された各システムは、Cloud Volumes ONTAPシステムと同じリージョンのGoogle Cloud ConsoleのInfrastructure Managerの下に `<system-name-imdeploy>`形式で表示されます。この形式は、NetApp ConsoleがInfrastructure Manager APIを使用してそのCloud Volumes ONTAPシステムを管理するようになったことを示しています。導入はアクティブでロック解除されており、 `dmtoim-convert`ラベルが `successful`に設定されています。
 
 
 CAUTION: 変換後、Google Cloud ConsoleのDeployment Managerのデプロイメントオブジェクトを削除しないでください。このデプロイメントオブジェクトには、変換後のシステムをロールバックする際に必要となる可能性のある情報が含まれています。
+
+以下のいずれかの条件が発生した場合、変換は失敗します：
+
+* ツールがエラーで終了します
+* `<system-name>-imdeploy` は `dmtoim-convert` ラベルなしで存在します
+* `<system-name>-imdeploy`ロックされているか、障害状態です
+
+
+その場合、Cloud Volumes ONTAPシステムは引き続きDeployment Managerのデプロイメントで管理されます。変換をロールバックする必要があります。失敗した変換を削除することは可能ですが、削除してもポリシーが破棄されるわけではないため、推奨されません。代わりに、<<rollback,変換を元に戻す>>。
 
 変換をロールバックする必要がある場合は、同じ VM を使用する必要があります。すべてのシステムを変換し、Deployment Manager にロールバックする必要がない場合は、VM を削除できます。
 
 
 
 [[roll-back-the-conversion]]
+[[rollback]]
 == 変換をロールバックする
 
 変換を続行したくない場合は、次の手順に従って Deployment Manager にロールバックできます：
