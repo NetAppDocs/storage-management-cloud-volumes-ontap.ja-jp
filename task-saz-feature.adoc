@@ -14,35 +14,28 @@ summary: AzureでVMOrchestratorZonalMultiFD機能を有効にして、単一の�
 
 
 [role="lead"]
-Azureのローカル冗長ストレージ（LRS）の単一可用性ゾーン（AZ）にCloud Volumes ONTAP VMインスタンスを展開するには、サブスクリプションの `Microsoft.Compute/VMOrchestratorZonalMultiFD`機能をアクティブ化します。高可用性（HA）モードでは、この機能により、同じ可用性ゾーン内の別々の障害ドメインにノードを配置できます。
+Azureのローカル冗長ストレージ（LRS）の単一可用性ゾーン（AZ）にCloud Volumes ONTAP VMインスタンスを展開するには、サブスクリプションでMicrosoft `Microsoft.Compute/VMOrchestratorZonalMultiFD`機能をアクティブ化します。高可用性（HA）モードでは、この機能により、同じ可用性ゾーン内の別々の障害ドメインにノードを配置できます。
 
 この機能を有効にしないと、ゾーン展開は行われず、以前の LRS 非ゾーン展開が有効になります。
 
 単一のアベイラビリティゾーンでのVMのデプロイについては、link:concept-ha-azure.html["Azureのハイアベイラビリティ ペア"]を参照してください。
 
-
-NOTE: このタスクは、「所有者」権限を持つユーザーとして実行してください。
+以下の手順は、「所有者」権限を持つユーザーとして実行してください：
 
 .手順
-. AzureポータルからAzure Cloud Shellにアクセスしてください。詳細な手順については、 https://learn.microsoft.com/en-us/azure/cloud-shell/get-started/["Microsoft Azure ドキュメント: Azure Cloud Shell の使用を開始する"^]を参照してください。
-. アカウントスコープを設定してから機能を登録し、 `Microsoft.Compute/VMOrchestratorZonalMultiFD`機能に登録します：
+. AzureポータルからAzure Cloud Shellにアクセスしてください。詳細については、 https://learn.microsoft.com/en-us/azure/cloud-shell/get-started/["Microsoft Azure ドキュメント: Azure Cloud Shell の使用を開始する"^]を参照してください。
+. このコマンドを実行して、 `Microsoft.Compute/VMOrchestratorZonalMultiFD`機能に登録します：
 +
-[source, cli]
-----
-az account set -s _<Azure_subscription_name_or_ID>_
-az feature register --name VMOrchestratorZonalMultiFD --namespace Microsoft.Compute
-----
-. コマンド `az feature show -n VMOrchestratorZonalMultiFD --namespace Microsoft.Compute`を使用して登録状況を確認します。登録が成功した場合、出力は次のサンプルのようになります：
+[]
+====
+az account set -s _<Azure_subscription_name_or_ID>_ az feature register --name VMOrchestratorZonalMultiFD --namespace Microsoft.Compute
+
+====
+. このコマンドを実行して登録状況を確認します。次のような出力が返されます：
 +
-[source, cli]
-----
-{
-  "id": "/subscriptions/_<ID>_/providers/Microsoft.Features/providers/Microsoft.Compute/features/VMOrchestratorZonalMultiFD",
-  "name": "Microsoft.Compute/VMOrchestratorZonalMultiFD",
-  "properties": {
-    "state": "Registered"
-  },
-  "type": "Microsoft.Features/providers/features"
-}
-----
+[]
+====
+az feature show -n VMOrchestratorZonalMultiFD --namespace Microsoft.Compute { 「id」: 「/subscriptions/_<ID>_/providers/Microsoft.Features/providers/Microsoft.Compute/features/VMOrchestratorZonalMultiFD」, 「name」: 「Microsoft.Compute/VMOrchestratorZonalMultiFD」, 「properties」: { "state": "Registered" }, 「type」: 「Microsoft.Features/providers/features」 }
+
+====
 
